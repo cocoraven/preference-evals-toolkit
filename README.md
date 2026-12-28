@@ -90,8 +90,14 @@ Run `examples/05_comparison_graph_audit.py`.
 
 The fix in both cases starts at logging time, not modelling time:
 record what was shown, how it was presented, with what propensity, and
-why the winner won. `examples/03_propensity_logging.py` and
-`examples/04_drift_check.py` cover the propensity and drift pieces.
+why the winner won. When the propensity is logged, the correction is
+exact and the cost is visible: a policy that shows one pair type 90%
+of the time (win rate 0.5) and another 10% (win rate 0.9) logs a naive
+win rate of **0.540** over 1,000 rows, self-normalised IPW recovers
+the uniform-selection truth **0.700**, and the effective sample size
+is **360** of 1,000. Debiasing is not free, and without the logged
+propensity it is not possible at all.
+Run `examples/03_propensity_logging.py`.
 
 ## The logging schema, in one event
 

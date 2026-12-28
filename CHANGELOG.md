@@ -7,6 +7,12 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/03_propensity_logging.py` fleshed out from a stub into a
+  deterministic logged-propensity example with
+  `tests/test_propensity_example.py`: naive logged win rate 0.540,
+  self-normalised IPW 0.700 (the uniform-selection truth), effective
+  sample size 360 of 1,000 rows. README now reports these numbers.
+
 - `examples/06_cycle_calibration.py` and `tests/test_cycle.py`: the
   deterministic A > B > C > A cycle (75% of 3,000 per pair) where the
   scalar Bradley-Terry fit predicts 0.500 for every pair, ECE 0.250,
