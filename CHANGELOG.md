@@ -7,6 +7,10 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- Top-level package exports: every public submodule function is now
+  importable from `preference_evals` directly (guarded by
+  `tests/test_imports.py`), and the README quickstart and module table
+  now match the shipped API, including the `graph` row.
 - `graph`: comparison-graph audit (`comparison_graph_report`,
   `cycle_triads`) covering connectivity and identifiability, pair
   coverage and concentration, and majority-cycle triads, with a

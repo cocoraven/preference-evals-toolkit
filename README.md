@@ -42,14 +42,17 @@ pip install .
 ```
 
 ```python
-from preference_evals import exposure_audit
+from preference_evals import comparison_graph_report
 
-# Rows are (item_a, item_b, a_won, exposure_diff).
-# exposure_diff: +1 if a had the prominent slot, -1 if b did, else 0.
-audit = exposure_audit(rows)
-print(audit["fitted_exposure_coefficient"])  # presentation boost, in logits
-print(audit["spread_ratio"])                 # naive spread / aware spread
-print(audit["ranking_changed"])
+# Rows are (item_a, item_b, a_won). Two groups never compared against
+# each other: no data-driven ranking across them exists, whatever a
+# Bradley-Terry fit prints.
+rows = [("A", "B", True)] * 75 + [("A", "B", False)] * 25 \
+     + [("C", "D", True)] * 90 + [("C", "D", False)] * 10
+report = comparison_graph_report(rows)
+print(report["identifiable"])   # False: 2 disconnected components
+print(report["pair_coverage"])  # 0.333 of possible pairs ever compared
+print(report["warnings"][0])    # cross-component order is prior, not data
 ```
 
 ## What is inside
@@ -61,6 +64,7 @@ print(audit["ranking_changed"])
 | `exposure` | How much did the serving policy distort the ranking? IPS-weighted fitting, effective sample size, naive-vs-aware audit. |
 | `propensity` | Was the feedback logged well enough to debias at all? Event schema, validator, JSON Schema, logging coverage audit. |
 | `drift` | Did the feedback distribution move? Per-pair win-rate drift, PSI, CUSUM on residuals. |
+| `graph` | Can this comparison graph support a ranking at all? Connectivity and identifiability, pair coverage and concentration, majority-cycle triads. Run `examples/05_comparison_graph_audit.py`. |
 
 ## Two numbers to start with
 
