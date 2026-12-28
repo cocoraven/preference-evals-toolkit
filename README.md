@@ -108,6 +108,15 @@ more often. Drift detectors flag the move; only the logging can say
 which story it is.
 Run `examples/04_drift_check.py`.
 
+And a perfect headline ECE can be cancellation, not calibration: a
+model predicting **0.700** for all 200 comparisons wins 50 of 100
+price-led pairs and 90 of 100 quality-led pairs, so each reason slice
+is miscalibrated by **0.200** in opposite directions, yet pooled ECE
+is **0.000** and pooled Brier **0.210** matches a genuinely calibrated
+model exactly. Calibration is conditional; report it by the slices
+your logging kept.
+Run `examples/01_calibration.py`.
+
 ## The logging schema, in one event
 
 ```json
