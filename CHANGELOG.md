@@ -7,6 +7,14 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/01_calibration.py` fleshed out from a stub into a
+  deterministic slice-cancellation example with
+  `tests/test_calibration_example.py`: predicted 0.700 throughout,
+  price-led pairs win 50 of 100 and quality-led pairs win 90 of 100,
+  so each slice has ECE 0.200 in opposite directions while pooled
+  ECE is 0.000 and pooled Brier 0.210 matches a genuinely calibrated
+  model. README now reports these numbers.
+
 - `examples/04_drift_check.py` fleshed out from a stub into a
   deterministic drift example with `tests/test_drift_example.py`:
   reason-tag PSI 0.550 (50/30/20 to 20/30/50), win rate 0.600 to
