@@ -7,6 +7,13 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/04_drift_check.py` fleshed out from a stub into a
+  deterministic drift example with `tests/test_drift_example.py`:
+  reason-tag PSI 0.550 (50/30/20 to 20/30/50), win rate 0.600 to
+  0.450, small-wobble PSI 0.010 for contrast, and the point that
+  identical numbers arise from taste drift or exposure-policy drift.
+  README now reports these numbers.
+
 - `examples/03_propensity_logging.py` fleshed out from a stub into a
   deterministic logged-propensity example with
   `tests/test_propensity_example.py`: naive logged win rate 0.540,

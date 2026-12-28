@@ -99,6 +99,15 @@ is **360** of 1,000. Debiasing is not free, and without the logged
 propensity it is not possible at all.
 Run `examples/03_propensity_logging.py`.
 
+And when the distribution moves, movement is not a cause: reason tags
+shifting from price 50% / quality 30% / speed 20% to 20% / 30% / 50%
+gives a population stability index of **0.550** while the win rate
+falls **0.600** to **0.450**, yet identical numbers arise if taste
+changed or if the exposure policy started showing speed-led items
+more often. Drift detectors flag the move; only the logging can say
+which story it is.
+Run `examples/04_drift_check.py`.
+
 ## The logging schema, in one event
 
 ```json
