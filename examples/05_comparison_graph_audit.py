@@ -6,7 +6,7 @@ numbers the data can actually support. Synthetic, fixed construction.
 """
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from preference_evals import comparison_graph_report
+from preference_evals.graph import comparison_graph_report
 
 rows = (
     [("A", "B", True)] * 75 + [("A", "B", False)] * 25
