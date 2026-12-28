@@ -7,6 +7,15 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/01_exposure_audit.py` fleshed out from a stub into a
+  deterministic seating-chart example with
+  `tests/test_exposure_example.py`: identical items, slot A wins
+  0.750 whoever sits there, policy seats model_a first in 160 of 200
+  comparisons, so naive win rates read 0.650 vs 0.350 while
+  slot-conditional rates are identical (0.750 in slot A, 0.250 in
+  slot B) and catalogue coverage is 0.500. README now reports these
+  numbers.
+
 - `examples/01_calibration.py` fleshed out from a stub into a
   deterministic slice-cancellation example with
   `tests/test_calibration_example.py`: predicted 0.700 throughout,
