@@ -7,6 +7,15 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/06_cycle_calibration.py` and `tests/test_cycle.py`: the
+  deterministic A > B > C > A cycle (75% of 3,000 per pair) where the
+  scalar Bradley-Terry fit predicts 0.500 for every pair, ECE 0.250,
+  log loss 0.693, cyclic triad share 1.0.
+- README honesty pass: the "Two numbers" section now reports only
+  numbers the committed examples actually produce (the cycle above and
+  the disconnected-graph audit), and the module table, intro and
+  logging-schema text match the shipped API.
+
 - Top-level package exports: every public submodule function is now
   importable from `preference_evals` directly (guarded by
   `tests/test_imports.py`), and the README quickstart and module table

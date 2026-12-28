@@ -15,10 +15,10 @@ trained on that feedback is graded on labels the same system produced.
 Select. Compress. Drift.
 
 `preference_evals` is a small, dependency-free Python package for auditing
-that loop: calibration metrics, Bradley-Terry fitting, exposure-aware
-correction, a propensity logging schema, and drift detection. Every
-example is synthetic, labelled synthetic, fixed-seed, and runnable
-offline in under a second.
+that loop: calibration metrics, Bradley-Terry fitting, exposure and
+coverage counts, inverse-propensity estimates, drift checks, and a
+comparison-graph audit. Every example is synthetic, labelled synthetic,
+and runnable offline in under a second.
 
 > Status: v0.1.0, illustrative tooling. Not peer-reviewed. No claim about
 > any real system or effect size. The mechanisms are the point, and the
@@ -60,35 +60,38 @@ print(report["warnings"][0])    # cross-component order is prior, not data
 | Module | Question it answers |
 |---|---|
 | `calibration` | Do predicted win probabilities match observed rates? ECE, MCE, Brier, log loss, reliability table. |
-| `bradley_terry` | What scalar strengths best explain these comparisons? Naive fit, exposure-aware fit, ground-truth error for synthetic checks. |
-| `exposure` | How much did the serving policy distort the ranking? IPS-weighted fitting, effective sample size, naive-vs-aware audit. |
-| `propensity` | Was the feedback logged well enough to debias at all? Event schema, validator, JSON Schema, logging coverage audit. |
-| `drift` | Did the feedback distribution move? Per-pair win-rate drift, PSI, CUSUM on residuals. |
+| `bradley_terry` | What scalar strengths best explain these comparisons? MM fit with a weak prior, win probabilities, log likelihood. |
+| `exposure` | Who actually got compared, and from which slot? Exposure counts, item coverage, winner-position bias. |
+| `propensity` | Can logged propensities debias the estimate? Propensity clipping, IPW and self-normalised IPW, effective sample size. |
+| `drift` | Did the feedback distribution move? Population stability index, win-rate shift, rolling win rate. |
 | `graph` | Can this comparison graph support a ranking at all? Connectivity and identifiability, pair coverage and concentration, majority-cycle triads. Run `examples/05_comparison_graph_audit.py`. |
 
 ## Two numbers to start with
 
-Both from the committed examples, synthetic data, seed `20261228`:
+Both from committed, deterministic synthetic examples. No seed, no
+sampling noise: the counts are exact, so you can check the arithmetic
+by hand.
 
-**Exposure compresses the ranking.** Five items, true strengths +1.2 to
--1.2, prominent slot worth +0.9 logits given to the weaker item 85% of
-the time, 20,000 comparisons. Naive Bradley-Terry strength error (MAE)
-**0.364**, ranking spread compressed to **0.488** of the exposure-aware
-spread. The exposure-aware fit recovers the slot boost (**0.912** fitted
-vs 0.900 true) and the strengths (MAE **0.008**).
-Run `examples/01_exposure_audit.py`.
+**Reason compression reads as indifference.** A beats B, B beats C and
+C beats A, each in 75% of 3,000 comparisons. No scalar strength per
+item can represent that cycle, so the Bradley-Terry fit predicts
+**0.500** for every pair while the observed win rate is 0.75. ECE
+**0.250**, log loss **0.693**, and the graph audit flags the triad as
+cyclic (cyclic share **1.0**). Strong, structured preferences, reported
+back as coin flips.
+Run `examples/06_cycle_calibration.py`.
 
-**Reason compression reads as indifference.** A beats B on price, B beats
-C on speed, C beats A on trust, each at 75%, 3,000 comparisons per pair.
-The scalar fit predicts 0.504 / 0.487 / 0.509: near coin flips for
-preferences that are strong and structured. ECE against observed
-outcomes **0.260**, log loss **0.693**.
-Run `examples/02_calibration_cycle.py`.
+**Disconnected items get ranked anyway.** Compare A with B (A wins 75
+of 100) and C with D (C wins 90 of 100), never across the two groups.
+A Bradley-Terry fit will still print four strengths in some order, but
+the cross-group order is prior, not data: the graph audit reports
+`identifiable` **False**, 2 components, and pair coverage **0.333**.
+Run `examples/05_comparison_graph_audit.py`.
 
 The fix in both cases starts at logging time, not modelling time:
 record what was shown, how it was presented, with what propensity, and
-why the winner won. `examples/03_propensity_logging.py` shows the schema;
-`examples/04_drift_check.py` shows drift detection on top of it.
+why the winner won. `examples/03_propensity_logging.py` and
+`examples/04_drift_check.py` cover the propensity and drift pieces.
 
 ## The logging schema, in one event
 
@@ -109,8 +112,9 @@ why the winner won. `examples/03_propensity_logging.py` shows the schema;
 
 `propensity` is the probability the logging policy would produce this
 exact presentation. Without it, inverse propensity correction is
-impossible after the fact. `logging_coverage(events)` audits a batch and
-tells you what share of your feedback can be debiased at all.
+impossible after the fact. This event shape is the logging target the
+toolkit assumes; once propensities are logged, the `propensity` module
+turns them into IPW estimates and an effective sample size.
 
 ## Design choices
 
@@ -120,8 +124,8 @@ tells you what share of your feedback can be debiased at all.
   measurable instead of arguable. Synthetic events carry
   `"synthetic": true` in the schema itself.
 - **Small surface, honest limits.** Each function states what it assumes.
-  Gradient ascent with row aggregation: exact same optimum, fast enough
-  in pure Python for audit-scale data.
+  The Bradley-Terry fit is a plain MM iteration with a weak prior, fast
+  enough in pure Python for audit-scale data.
 - **Same-policy held-out accuracy is not evidence.** The toolkit exists
   because a model can ace labels its own exposure policy produced.
 
@@ -155,7 +159,7 @@ README with a runnable example, open an issue with the seed attached.
   title  = {preference-evals-toolkit: Auditing Preference Data That Systems Produce},
   year   = {2026},
   url    = {https://github.com/cocoraven/preference-evals-toolkit},
-  note   = {Synthetic examples, fixed seed 20261228}
+  note   = {Synthetic examples, deterministic counts}
 }
 ```
 
