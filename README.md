@@ -117,6 +117,15 @@ model exactly. Calibration is conditional; report it by the slices
 your logging kept.
 Run `examples/01_calibration.py`.
 
+And a win rate can be a seating chart: two identical items compared
+200 times, where slot A wins **0.750** whoever sits there, read as
+**0.650** vs **0.350** when the policy seats one item first in 160 of
+200 comparisons. Stratify by slot and both items win **0.750** in
+slot A and **0.250** in slot B; the gap was presentation, not
+strength. Coverage is **0.500** too, since only two of four catalogue
+models were ever compared.
+Run `examples/01_exposure_audit.py`.
+
 ## The logging schema, in one event
 
 ```json
