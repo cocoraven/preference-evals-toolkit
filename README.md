@@ -202,6 +202,15 @@ And selecting the best checkpoint on the eval you then report is the winner's cu
 
 Same items, five equivalent prompt templates, five headlines: **0.640**, **0.610**, **0.580**, **0.550**, **0.620**. Mean **0.600**, spread **0.090**, std **0.032**. Only the wording changed, so that spread is instrument variance, not skill. Freeze the template before seeing scores, or report mean and spread across paraphrases. Run `examples/15_prompt_paraphrase_variance.py`.
 
+And duplicates are weights in disguise: an eval file with 200 rows
+but only 100 unique items, where 50 easy items repeat three times
+(45 of 50 correct) and 50 hard items appear once (15 of 50 correct),
+reads row accuracy **0.750** against unique-item accuracy **0.600**,
+inflation **+0.150**. The easy slice is **0.750** of rows but
+**0.500** of unique items. Dedupe by item id or weight by unique
+item, and report the duplicate rate. Run
+`examples/16_duplicate_weighting.py`.
+
 ## The logging schema, in one event
 
 ```json
