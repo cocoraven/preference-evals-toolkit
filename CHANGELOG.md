@@ -23,6 +23,7 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/15_prompt_paraphrase_variance.py` with `tests/test_prompt_paraphrase_example.py`: prompt paraphrase variance audit. Same 200 items under five equivalent templates score 0.640, 0.610, 0.580, 0.550 and 0.620; mean 0.600, spread 0.090, std 0.032. Synthetic and deterministic, no model run. README now reports these numbers.
 - `examples/14_winners_curse_checkpoint.py` with `tests/test_winners_curse_example.py`: winner's curse checkpoint selection audit. 10 equal-skill checkpoints on a 100-item eval, mean 0.600, best 0.710, selection inflation +0.110, fresh holdout 0.590. Synthetic and deterministic, no model run. README now reports these numbers.
 - `examples/13_invalid_extraction_denominator.py` with `tests/test_invalid_extraction_example.py`: invalid extraction denominator audit. 200 responses (120 correct, 40 wrong, 40 invalid); accuracy 0.750 dropping invalid rows versus 0.600 over all responses, inflation +0.150. Synthetic and deterministic, no model run. README now reports these numbers.
 - `examples/12_sticky_state_audit.py` with `tests/test_sticky_state_example.py`: sticky-state audit. A failed chat-template setup that mutates state before validation poisons the next task; buggy leaves the flag set and tokenizer swapped, fixed rolls both back. Pattern from lm-evaluation-harness issue #5162, whose fix already exists as PR #5164, so this audits the failure mode instead of duplicating it.
