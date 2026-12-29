@@ -200,6 +200,8 @@ Example 13 is an invalid extraction denominator audit. It uses 200 synthetic res
 
 And selecting the best checkpoint on the eval you then report is the winner's curse: 10 equal-skill checkpoints average **0.600** on a 100-item eval, the best reads **0.710**, selection inflation **+0.110**, and the selected checkpoint scores **0.590** on a fresh holdout. Select on one set, report on another. Run `examples/14_winners_curse_checkpoint.py`.
 
+Same items, five equivalent prompt templates, five headlines: **0.640**, **0.610**, **0.580**, **0.550**, **0.620**. Mean **0.600**, spread **0.090**, std **0.032**. Only the wording changed, so that spread is instrument variance, not skill. Freeze the template before seeing scores, or report mean and spread across paraphrases. Run `examples/15_prompt_paraphrase_variance.py`.
+
 ## The logging schema, in one event
 
 ```json
