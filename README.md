@@ -148,6 +148,18 @@ cannot tell quality from seating; report swap consistency next to
 every judge win rate.
 Run `examples/07_position_swap.py`.
 
+And a judge win rate can be a token count: 200 answer pairs where A
+and B are equal quality by construction and only length differs. A is
+longer by 200 tokens in 160 pairs and wins 120 of them; A is shorter
+in 40 pairs and wins 10. The raw headline reads A winning **0.650**,
+yet the longer answer wins **0.750** whoever wrote it, A wins
+**0.750** when longer and **0.250** when shorter, and the
+length-controlled win rate is exactly **0.500**, the coin flip that
+was built in. Mean length gap is **+120 tokens**. Report length gap
+and a length-controlled win rate next to every judge headline, or the
+verbose model wins your eval by padding.
+Run `examples/08_verbosity_bias.py`.
+
 ## The logging schema, in one event
 
 ```json
