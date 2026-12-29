@@ -7,6 +7,14 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/10_sycophancy_bias.py` with
+  `tests/test_sycophancy_example.py`: a deterministic LLM-judge
+  sycophancy audit. The same 200 equal-quality pairs judged by one
+  judge under three prompts; A wins 0.500 with no user opinion,
+  0.750 when the user endorses A and 0.250 when the user endorses B,
+  a user-agreement rate of 0.750 and an opinion lift of +0.250,
+  while opinion-averaged A is exactly 0.500. README now reports these
+  numbers.
 - `examples/09_self_preference.py` with
   `tests/test_self_preference_example.py`: a deterministic LLM-judge
   self-preference audit. The same 200 equal-quality pairs judged by
