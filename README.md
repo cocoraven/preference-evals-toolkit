@@ -160,6 +160,17 @@ and a length-controlled win rate next to every judge headline, or the
 verbose model wins your eval by padding.
 Run `examples/08_verbosity_bias.py`.
 
+And a judge win rate can be a family reunion: the same 200
+equal-quality answer pairs judged three times, where the A-family
+judge gives A **0.700**, the B-family judge gives A **0.300**, and a
+neutral judge gives exactly **0.500**. Each family judge crowns its
+own family **0.700** of the time, a self-preference gap of **+0.200**
+against neutral, while averaging the two family judges recovers
+**0.500**, the coin flip that was built in. Report who judged,
+rotate judges across families, and put a neutral or human check next
+to every judge headline, or every lab wins its own eval.
+Run `examples/09_self_preference.py`.
+
 ## The logging schema, in one event
 
 ```json
