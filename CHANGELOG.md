@@ -7,6 +7,13 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/11_judge_bias_scorecard.py` with
+  `tests/test_judge_bias_scorecard.py`: a one-page scorecard running
+  the four judge audits (07 to 10). Naive headlines read 0.700,
+  0.650, 0.700 and 0.750 (mean 0.700) on equal-quality answers,
+  while every control recovers exactly 0.500; max headline inflation
+  +0.250. README now reports these numbers.
+
 - `examples/10_sycophancy_bias.py` with
   `tests/test_sycophancy_example.py`: a deterministic LLM-judge
   sycophancy audit. The same 200 equal-quality pairs judged by one
@@ -15,6 +22,7 @@ Synthetic examples only; no claim about any real system.
   a user-agreement rate of 0.750 and an opinion lift of +0.250,
   while opinion-averaged A is exactly 0.500. README now reports these
   numbers.
+
 - `examples/09_self_preference.py` with
   `tests/test_self_preference_example.py`: a deterministic LLM-judge
   self-preference audit. The same 200 equal-quality pairs judged by
@@ -23,6 +31,7 @@ Synthetic examples only; no claim about any real system.
   own-family win rate of 0.700 and a self-preference gap of +0.200,
   while family-averaged A is exactly 0.500. README now reports these
   numbers.
+
 - `examples/08_verbosity_bias.py` with
   `tests/test_verbosity_bias_example.py`: a deterministic LLM-judge
   verbosity-bias audit. 200 equal-quality pairs differing only in
@@ -30,6 +39,7 @@ Synthetic examples only; no claim about any real system.
   wrote it, A wins 0.750 when longer and 0.250 when shorter, and the
   length-controlled A win rate is exactly 0.500 at a mean length gap
   of +120 tokens. README now reports these numbers.
+
 - `examples/07_position_swap.py` with
   `tests/test_position_swap_example.py`: a deterministic LLM-judge
   position-swap audit. 100 pairs judged in both orders; the winner
