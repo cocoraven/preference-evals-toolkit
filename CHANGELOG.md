@@ -7,6 +7,13 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/08_verbosity_bias.py` with
+  `tests/test_verbosity_bias_example.py`: a deterministic LLM-judge
+  verbosity-bias audit. 200 equal-quality pairs differing only in
+  length; A wins 0.650 raw, the longer answer wins 0.750 whoever
+  wrote it, A wins 0.750 when longer and 0.250 when shorter, and the
+  length-controlled A win rate is exactly 0.500 at a mean length gap
+  of +120 tokens. README now reports these numbers.
 - `examples/07_position_swap.py` with
   `tests/test_position_swap_example.py`: a deterministic LLM-judge
   position-swap audit. 100 pairs judged in both orders; the winner
