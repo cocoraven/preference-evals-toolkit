@@ -7,6 +7,14 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/09_self_preference.py` with
+  `tests/test_self_preference_example.py`: a deterministic LLM-judge
+  self-preference audit. The same 200 equal-quality pairs judged by
+  each family and a neutral judge; A wins 0.700 under the A-family
+  judge, 0.300 under the B-family judge and 0.500 under neutral, an
+  own-family win rate of 0.700 and a self-preference gap of +0.200,
+  while family-averaged A is exactly 0.500. README now reports these
+  numbers.
 - `examples/08_verbosity_bias.py` with
   `tests/test_verbosity_bias_example.py`: a deterministic LLM-judge
   verbosity-bias audit. 200 equal-quality pairs differing only in
