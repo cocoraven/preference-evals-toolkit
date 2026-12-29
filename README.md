@@ -183,6 +183,15 @@ report an opinion-free rate next to every judge headline, or the
 yes-man wins your eval.
 Run `examples/10_sycophancy_bias.py`.
 
+And the four judge biases fit on one page: position, verbosity,
+self-preference and sycophancy each inflate an equal-quality coin
+flip into a naive headline of **0.700**, **0.650**, **0.700** and
+**0.750** (mean **0.700**), while every cheap control, swap-averaging,
+length control, family averaging and opinion averaging, recovers
+exactly **0.500**. Max headline inflation is **+0.250**. A judge win
+rate reported without its controls is grading the measurement setup.
+Run `examples/11_judge_bias_scorecard.py`.
+
 ## The logging schema, in one event
 
 ```json
