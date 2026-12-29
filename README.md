@@ -136,6 +136,18 @@ it next to a proper scoring rule and the spread of the predictions,
 or the model that refuses to have an opinion wins your eval.
 Run `examples/02_calibration_cycle.py`.
 
+And a judge win rate can be a seating chart with a model attached:
+100 answer pairs judged in both orders, where the first-presented
+answer wins both times in 60 pairs and the second-presented wins
+both times in 20, while A and B each win both orders in only 10.
+The winner flips with the seating in **0.800** of pairs and the
+first slot wins **0.700** of 200 verdicts, yet the swap-averaged
+A win rate is exactly **0.500**, and logging only the A-first order
+reports A winning **0.700**. A judge eval that never swaps order
+cannot tell quality from seating; report swap consistency next to
+every judge win rate.
+Run `examples/07_position_swap.py`.
+
 ## The logging schema, in one event
 
 ```json

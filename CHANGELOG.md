@@ -7,6 +7,14 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/07_position_swap.py` with
+  `tests/test_position_swap_example.py`: a deterministic LLM-judge
+  position-swap audit. 100 pairs judged in both orders; the winner
+  flips with seating in 0.800 of pairs, the first slot wins 0.700
+  of 200 verdicts, the swap-averaged A win rate is 0.500, and the
+  single A-first order alone reports A winning 0.700. README now
+  reports these numbers.
+
 - `examples/02_calibration_cycle.py` fleshed out from a stub into a
   deterministic calibration-vs-sharpness example with
   `tests/test_calibration_sharpness_example.py`: a constant 0.600
