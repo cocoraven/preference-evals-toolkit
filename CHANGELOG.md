@@ -7,6 +7,14 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/02_calibration_cycle.py` fleshed out from a stub into a
+  deterministic calibration-vs-sharpness example with
+  `tests/test_calibration_sharpness_example.py`: a constant 0.600
+  predictor and a sharp 0.900/0.300 predictor over the same 1,000
+  comparisons (600 wins) both have ECE 0.000, while Brier reads 0.240
+  vs 0.150, log loss 0.673 vs 0.468, prediction sd 0.000 vs 0.300 and
+  threshold accuracy 0.600 vs 0.800. README now reports these numbers.
+
 - `examples/01_exposure_audit.py` fleshed out from a stub into a
   deterministic seating-chart example with
   `tests/test_exposure_example.py`: identical items, slot A wins
