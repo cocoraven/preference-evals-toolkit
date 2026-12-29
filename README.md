@@ -211,6 +211,14 @@ inflation **+0.150**. The easy slice is **0.750** of rows but
 item, and report the duplicate rate. Run
 `examples/16_duplicate_weighting.py`.
 
+And pass@k is oracle selection in a trench coat: 100 problems with 8
+samples each, where 40 are solved 8 of 8, 40 are solved 2 of 8 and 20
+are solved 0 of 8, reads pass@8 **0.800** while a single sample, the
+thing a user actually gets, is pass@1 **0.500**, inflation **+0.300**.
+Report pass@1 next to every pass@k, name k and the sampling settings,
+and never headline pass@k as accuracy. Run
+`examples/17_pass_at_k_inflation.py`.
+
 ## The logging schema, in one event
 
 ```json

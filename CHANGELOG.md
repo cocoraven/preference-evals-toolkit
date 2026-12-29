@@ -23,6 +23,7 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/17_pass_at_k_inflation.py` with `tests/test_pass_at_k_example.py`: pass@k inflation audit. 100 problems, 8 samples each; 40 solved 8 of 8, 40 solved 2 of 8, 20 solved 0 of 8, so pass@1 is 0.500 while pass@8 reads 0.800, inflation +0.300. Synthetic and deterministic, no model run. README now reports these numbers.
 - `examples/16_duplicate_weighting.py` with `tests/test_duplicate_weighting_example.py`: duplicate weighting audit. 200 rows but 100 unique items; 50 easy items repeated three times and 50 hard items once give row accuracy 0.750 versus unique-item accuracy 0.600, inflation +0.150. Synthetic and deterministic, no model run. README now reports these numbers.
 - `examples/15_prompt_paraphrase_variance.py` with `tests/test_prompt_paraphrase_example.py`: prompt paraphrase variance audit. Same 200 items under five equivalent templates score 0.640, 0.610, 0.580, 0.550 and 0.620; mean 0.600, spread 0.090, std 0.032. Synthetic and deterministic, no model run. README now reports these numbers.
 - `examples/14_winners_curse_checkpoint.py` with `tests/test_winners_curse_example.py`: winner's curse checkpoint selection audit. 10 equal-skill checkpoints on a 100-item eval, mean 0.600, best 0.710, selection inflation +0.110, fresh holdout 0.590. Synthetic and deterministic, no model run. README now reports these numbers.
