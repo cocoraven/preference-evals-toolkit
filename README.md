@@ -198,6 +198,8 @@ Run `examples/12_sticky_state_audit.py`. A wrapper that sets state before valida
 
 Example 13 is an invalid extraction denominator audit. It uses 200 synthetic responses (120 correct, 40 wrong, 40 invalid). Accuracy is 0.750 when invalid rows are dropped, versus 0.600 over all responses, an inflation of +0.150. The example is synthetic and deterministic, with no model run.
 
+And selecting the best checkpoint on the eval you then report is the winner's curse: 10 equal-skill checkpoints average **0.600** on a 100-item eval, the best reads **0.710**, selection inflation **+0.110**, and the selected checkpoint scores **0.590** on a fresh holdout. Select on one set, report on another. Run `examples/14_winners_curse_checkpoint.py`.
+
 ## The logging schema, in one event
 
 ```json
