@@ -126,6 +126,16 @@ strength. Coverage is **0.500** too, since only two of four catalogue
 models were ever compared.
 Run `examples/01_exposure_audit.py`.
 
+And perfect ECE can mean zero information: a constant predictor
+saying **0.600** for all 1,000 comparisons (600 wins) has ECE
+**0.000**, Brier **0.240** and threshold accuracy **0.600**, while a
+sharp predictor saying **0.900** on 500 pairs (450 wins) and **0.300**
+on 500 (150 wins) has the same ECE **0.000** with Brier **0.150** and
+accuracy **0.800**. Calibration is necessary, not sufficient; report
+it next to a proper scoring rule and the spread of the predictions,
+or the model that refuses to have an opinion wins your eval.
+Run `examples/02_calibration_cycle.py`.
+
 ## The logging schema, in one event
 
 ```json
