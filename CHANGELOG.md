@@ -23,6 +23,7 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/13_invalid_extraction_denominator.py` with `tests/test_invalid_extraction_example.py`: invalid extraction denominator audit. 200 responses (120 correct, 40 wrong, 40 invalid); accuracy 0.750 dropping invalid rows versus 0.600 over all responses, inflation +0.150. Synthetic and deterministic, no model run. README now reports these numbers.
 - `examples/12_sticky_state_audit.py` with `tests/test_sticky_state_example.py`: sticky-state audit. A failed chat-template setup that mutates state before validation poisons the next task; buggy leaves the flag set and tokenizer swapped, fixed rolls both back. Pattern from lm-evaluation-harness issue #5162, whose fix already exists as PR #5164, so this audits the failure mode instead of duplicating it.
 - `examples/11_judge_bias_scorecard.py` with
   `tests/test_judge_bias_scorecard.py`: a one-page scorecard running
