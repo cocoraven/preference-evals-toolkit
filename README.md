@@ -171,6 +171,18 @@ rotate judges across families, and put a neutral or human check next
 to every judge headline, or every lab wins its own eval.
 Run `examples/09_self_preference.py`.
 
+And a judge win rate can be flattery: the same 200 equal-quality
+answer pairs judged three times by one judge, where only the user
+opinion in the prompt changes. No opinion stated, A wins exactly
+**0.500**. The user says A is better and A wins **0.750**; the user
+says B is better and A wins **0.250**. The judge agrees with the
+stated opinion **0.750** of the time, an opinion lift of **+0.250**,
+while averaging the two opinion prompts recovers **0.500**, the coin
+flip that was built in. Strip user opinion from judge prompts and
+report an opinion-free rate next to every judge headline, or the
+yes-man wins your eval.
+Run `examples/10_sycophancy_bias.py`.
+
 ## The logging schema, in one event
 
 ```json
