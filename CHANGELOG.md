@@ -4,6 +4,22 @@ All notable changes to preference-evals-toolkit are documented here.
 Synthetic examples only; no claim about any real system.
 
 ## [Unreleased]
+### Fixed
+
+- Ten tests in `tests/test_toolkit.py`, `tests/test_imports.py` and
+  `tests/test_graph.py` were written as bare `test_*` functions, so
+  the documented `python3 -m unittest discover -s tests` command
+  silently skipped them: it reported 21 tests, all passing, while
+  10 more never ran. They are now `unittest.TestCase` methods and
+  discovery reports all 31. A silent green is the same failure mode
+  this toolkit audits in preference data, just closer to home.
+
+### Added
+
+- `.github/workflows/ci.yml`: CI on Python 3.10 to 3.13 installs the
+  package, runs the full test suite and runs every example, so the
+  README CI badge points at a workflow that exists and the examples
+  cannot rot unnoticed.
 
 ### Added
 
