@@ -23,6 +23,7 @@ Synthetic examples only; no claim about any real system.
 
 ### Added
 
+- `examples/12_sticky_state_audit.py` with `tests/test_sticky_state_example.py`: sticky-state audit. A failed chat-template setup that mutates state before validation poisons the next task; buggy leaves the flag set and tokenizer swapped, fixed rolls both back. Pattern from lm-evaluation-harness issue #5162, whose fix already exists as PR #5164, so this audits the failure mode instead of duplicating it.
 - `examples/11_judge_bias_scorecard.py` with
   `tests/test_judge_bias_scorecard.py`: a one-page scorecard running
   the four judge audits (07 to 10). Naive headlines read 0.700,
