@@ -219,6 +219,14 @@ Report pass@1 next to every pass@k, name k and the sampling settings,
 and never headline pass@k as accuracy. Run
 `examples/17_pass_at_k_inflation.py`.
 
+And 90% accuracy can mean finding nothing: 200 items with 180
+negative and 20 positive, where always predicting negative scores
+accuracy **0.900** with positive recall **0.000** and balanced
+accuracy **0.500**, a gap of **+0.400**. That headline is the base
+rate, not skill. Report class balance, per-class recall and the
+majority-class baseline next to every accuracy number. Run
+`examples/18_majority_class_baseline.py`.
+
 ## The logging schema, in one event
 
 ```json
