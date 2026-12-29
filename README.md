@@ -190,6 +190,10 @@ exactly **0.500**. Max headline inflation is **+0.250**. A judge win
 rate reported without its controls is grading the measurement setup.
 Run `examples/11_judge_bias_scorecard.py`.
 
+## Sticky state audit
+
+Run `examples/12_sticky_state_audit.py`. A wrapper that sets state before validation and never rolls back on error silently changes the next task's prompt: buggy leaves chat_applied=True and the processor installed as tokenizer after errors, fixed leaves both unchanged. Stub only, no model run.
+
 ## The logging schema, in one event
 
 ```json
