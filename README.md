@@ -194,6 +194,10 @@ Run `examples/11_judge_bias_scorecard.py`.
 
 Run `examples/12_sticky_state_audit.py`. A wrapper that sets state before validation and never rolls back on error silently changes the next task's prompt: buggy leaves chat_applied=True and the processor installed as tokenizer after errors, fixed leaves both unchanged. Stub only, no model run.
 
+## Invalid extraction denominator audit
+
+Example 13 is an invalid extraction denominator audit. It uses 200 synthetic responses (120 correct, 40 wrong, 40 invalid). Accuracy is 0.750 when invalid rows are dropped, versus 0.600 over all responses, an inflation of +0.150. The example is synthetic and deterministic, with no model run.
+
 ## The logging schema, in one event
 
 ```json
